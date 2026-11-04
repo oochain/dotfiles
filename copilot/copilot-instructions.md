@@ -1,0 +1,2 @@
+- Never create a git commit unless I explicitly ask you to.
+- Never run `pytest` or any pytest command unless I explicitly ask you to.
