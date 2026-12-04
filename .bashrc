@@ -320,3 +320,8 @@ export PATH="/home/chen/.local/bin:$PATH"
 # Disable agy logo
 export AGY_CLI_HIDE_LOGO=true
 if command -v uv >/dev/null; then eval "$(uv generate-shell-completion bash)"; eval "$(uvx --generate-shell-completion bash)"; fi
+
+# Start ssh-agent via keychain and load id_rsa once per session
+if command -v keychain >/dev/null; then
+    eval "$(keychain --eval --quiet id_rsa)"
+fi
