@@ -81,14 +81,13 @@ else
 fi
 
 # Install/Update Neovim
-NVIM_VERSION="0.12.5"
-echo "Installing/Updating Neovim to v${NVIM_VERSION}..."
+echo "Installing/Updating Neovim to latest..."
 sudo rm -rf /opt/nvim /opt/nvim-linux-x86_64 /usr/local/bin/nvim # Remove old versions
-curl -LO https://github.com/neovim/neovim/releases/download/v${NVIM_VERSION}/nvim-linux-x86_64.appimage
+curl -fLO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.appimage
 sudo mv nvim-linux-x86_64.appimage /opt/nvim.appimage
 sudo chmod +x /opt/nvim.appimage
 sudo ln -s /opt/nvim.appimage /usr/local/bin/nvim
-echo "Neovim v${NVIM_VERSION} installed."
+echo "Neovim installed: $(/usr/local/bin/nvim --version | head -n 1)"
 
 # Install Terraform
 if ! command_exists terraform; then
@@ -303,8 +302,8 @@ echo "Linked ~/.tmux.conf -> $DOTFILES_DIR/.tmux.conf"
 # Fix: status-interval must be set so tmux-continuum autosave doesn't stall
 # on tmux 3.x, the status-bar #(...) command is lazily cached and stops
 # re-running after a while unless the interval is explicitly short.
-grep -qxF 'set -g status-interval 5' "$HOME/.tmux.conf" || \
-    echo 'set -g status-interval 5' >> "$HOME/.tmux.conf"
+grep -qxF 'set -g status-interval 5' "$HOME/.tmux.conf" ||
+    echo 'set -g status-interval 5' >>"$HOME/.tmux.conf"
 
 # Install TPM for tmux
 TPM_PATH="$HOME/.tmux/plugins/tpm"
